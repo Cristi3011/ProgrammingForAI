@@ -99,7 +99,7 @@ def seed() -> None:
                 )
             else:
                 conn.execute(
-                    "UPDATE post SET created_at = ? "
+                    "UPDATE post SET created_at = ?, spam_status = 'unchecked' "
                     "WHERE user_id = ? AND content = ?",
                     (
                         (

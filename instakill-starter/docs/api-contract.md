@@ -83,3 +83,35 @@ Candidates may be authored by any user, so a user with no follows or likes still
 
 - `404 Not Found`: `user_id` does not identify an existing user.
 - `422 Unprocessable Entity`: `user_id` is missing or invalid, `limit` is outside 1–50, or `strategy` is not supported.
+
+---
+
+# API Contracts — Week 9
+
+## `POST /funnyfy`
+
+Request: `{"text": "<1..500 characters>"}`.
+
+Success: `{"original": "...", "rewritten": "...", "style": "pun|sarcasm|absurd", "model": "..."}`.
+
+The rewrite is proposed by a Pydantic-schema-backed tool call and is never stored.
+
+- `422`: invalid or empty text.
+- `503`: LLM server unreachable or timed out.
+- `502`: plain-text, missing, or invalid tool-call arguments.
+
+## `POST /posts`
+
+Request: `{"user_id": 1, "content": "..."}`.
+
+The response includes `spam_status: "ok" | "spam" | "unchecked"`. A post is flagged but never rejected; a filter failure leaves it `unchecked`.
+
+## `PATCH /posts/{id}`
+
+Request: `{"content": "..."}`. This re-runs moderation and returns the updated post with `spam_status`.
+
+## `POST /moderation/check`
+
+Request: `{"text": "..."}`.
+
+The response contains independent `llm` and `classifier` verdicts, each with `latency_ms`. A failed filter has a `null` verdict while the other filter still runs.

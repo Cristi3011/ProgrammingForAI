@@ -48,3 +48,18 @@ Feed tests run with `pytest` from this directory. The seed script is safe to rer
 python scripts/seed_db.py
 pytest
 ```
+
+## Week 9 — Local LLM and spam moderation
+
+The following environment variables are read at runtime:
+
+| Variable | Default |
+|---|---|
+| `LLM_URL` | `http://localhost:1234/v1/chat/completions` |
+| `LLM_MODEL` | `google/gemma-4-e2b` |
+| `LLM_TIMEOUT_SECONDS` | `30` |
+| `SPAM_FILTER` | `classifier` (`classifier`, `llm`, or `off`) |
+
+Run `pytest` with no model server or network access. Tests may replace
+`app.state.spam_filter`, `app.state.llm_spam_filter`, and
+`app.state.classifier_spam_filter` with fake implementations.
