@@ -63,3 +63,9 @@ The following environment variables are read at runtime:
 Run `pytest` with no model server or network access. Tests may replace
 `app.state.spam_filter`, `app.state.llm_spam_filter`, and
 `app.state.classifier_spam_filter` with fake implementations.
+
+## Week 10 — ChatGPT via MCP
+
+The independent Streamable HTTP MCP server listens on port `8001` at `/mcp`.
+Setup, tunnel, ChatGPT connection, safety notes, and evidence checklist are in
+[`docs/mcp.md`](docs/mcp.md). Use a disposable database with synthetic data.
